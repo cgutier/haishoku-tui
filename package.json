@@ -14,7 +14,7 @@
   },
   "type": "module",
   "bin": {
-    "haishoku": "./dist/main.js"
+    "haishoku": "dist/main.js"
   },
   "files": [
     "dist",
