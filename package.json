@@ -1,0 +1,54 @@
+{
+  "name": "haishoku-tui",
+  "version": "0.1.0",
+  "description": "Sanzo Wada's A Dictionary of Color Combinations in your terminal",
+  "license": "MIT",
+  "author": "cgutier",
+  "homepage": "https://github.com/cgutier/haishoku-tui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cgutier/haishoku-tui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cgutier/haishoku-tui/issues"
+  },
+  "type": "module",
+  "bin": {
+    "haishoku": "./dist/main.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "color",
+    "palette",
+    "sanzo-wada",
+    "haishoku",
+    "tui",
+    "cli",
+    "terminal",
+    "wcag"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json && node -e \"import('node:fs').then(f=>f.chmodSync('dist/main.js',0o755))\"",
+    "build:native": "scriptc build src/main.ts -o haishoku",
+    "test": "node --test src/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "dictionary-of-colour-combinations": "^1.0.2",
+    "tui": "^0.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "scriptc": "^0.5.0",
+    "typescript": "^7.0.2"
+  }
+}
